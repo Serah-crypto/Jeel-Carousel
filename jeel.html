@@ -1,63 +1,214 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Jeel Products.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeel Products</title>
 
-  <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
+    <!-- Bootstrap CSS -->
+<link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <script src="bootstrap/js/bootstrap.min.js"></script>
 
+
+    <style>
+        body {
+          background-color: rosybrown;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        .carousel-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .carousel-caption {
+            background: rgba(0,0,0,0.6);
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .error-message {
+            display: none;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            border-radius: 5px;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-body-secondary">
+    <div class="carousel-container">
+        <h2 class="text-center mb-4 text-decoration-underline text-danger fw-bold">Discover new discounts now!!</h2>
+<p><span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis cum error esse eum laboriosam natus obcaecati officiis porro, quidem quisquam. Amet dolore error ex impedit ipsum iste quaerat ratione vitae.</span><span>Expedita fugiat ipsum libero minima repellat rerum unde? A cum dignissimos dolorem dolorum, ducimus ea eius error, fugit maiores nemo nostrum odio officiis possimus quas qui quia temporibus ullam vero.</span><span>Amet autem consectetur corporis eaque earum, enim magni maxime optio pariatur quam quibusdam sunt totam velit! Consequatur, est eum illo ipsum iure labore maxime nihil odio odit quas quis sunt.</span><span>Alias animi aperiam assumenda aut delectus dolorem ea eius est expedita fugiat illo illum iusto magnam natus neque, optio, porro quam qui reiciendis sequi soluta tempore totam ut velit veniam!</span></p>
+        <!-- Error Message Display -->
+        <div id="errorMessage" class="error-message"></div>
 
-<h1 class="text-center text-warning text-decoration-underline fw-bold">10% Discount Offers on Our Items!!</h1>
+        <!-- Bootstrap Carousel -->
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
 
-<p class="container text-primary mt-3"><span>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus atque laboriosam magni molestiae non omnis quae sapiente voluptatum. Accusantium amet fugiat hic id inventore magni natus nihil omnis voluptates voluptatibus.</span><span>Ad, consequatur cumque dolor dolorum impedit iure minus natus quia ratione similique vel vitae voluptatem! Aspernatur at, autem beatae ex ipsam molestiae necessitatibus nobis, quam quia recusandae, repellat soluta veniam.</span><span>Ab alias amet aperiam culpa debitis delectus dignissimos dolores error eum eveniet facere facilis impedit iure magnam nesciunt nobis placeat quidem quo quos repellendus repudiandae soluta, tenetur vel velit, voluptas.</span><span>A delectus ipsam nulla. Accusamus alias aut consequatur, consequuntur cum enim fugiat fugit harum iure magni maxime molestiae quam reiciendis rem similique sunt tempora tenetur ullam velit veniam! Dolores, soluta.</span></p>
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="images/mt1.png"
+                         class="d-block w-100"
+                         alt="study materials"
+                         onerror="handleImageError(this, 'study materials')">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Study materials just for you.</h5>
+                        <p class="btn btn-outline-warning">Shop Now!</p>
+                    </div>
+                </div>
 
-<!-- Compact Carousel -->
-<div id="compactCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-item">
+                    <img src="images/mt2.png"
+                         class="d-block w-100"
+                         alt="Beach sunset"
+                         onerror="handleImageError(this, 'Beach Sunset')">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Other Learning materials are also available</h5>
+                        <p class="btn btn-outline-info">Shop Now!</p>
+                    </div>
+                </div>
 
-  <!-- Indicators -->
-  <div class="carousel-indicators mb-2">
-    <button type="button" data-bs-target="#compactCarousel" data-bs-slide-to="0" class="active"></button>
-    <button type="button" data-bs-target="#compactCarousel" data-bs-slide-to="1"></button>
-    <button type="button" data-bs-target="#compactCarousel" data-bs-slide-to="2"></button>
-  </div>
+                <div class="carousel-item">
+                    <img src="images/mt3.png"
+                         class="d-block w-100"
+                         alt="City lights"
+                         onerror="handleImageError(this, 'City Lights')">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5>Explore more..</h5>
+                        <p class="btn btn-outline-danger">Shop Now!</p>
+                    </div>
+                </div>
+            </div>
 
-<div id="autoCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
-
-  <div class="carousel-inner text-center">
-    <div class="carousel-item active d-flex justify-content-center align-items-center" style="height:300px;">
-      <img src="images/mt1.png" class="img-fluid" style="height:100%; object-fit:cover;" alt="Slide 1">
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
     </div>
-    <div class="carousel-item d-flex justify-content-center align-items-center" style="height:300px;">
-      <img src="images/mt2.png" class="img-fluid" style="height:100%; object-fit:cover;" alt="Slide 2">
-    </div>
-    <div class="carousel-item d-flex justify-content-center align-items-center" style="height:300px;">
-      <img src="images/mt3.png" class="img-fluid" style="height:100%; object-fit:cover;" alt="Slide 3">
-    </div>
-  </div>
-
-  <!-- Controls -->
-  <button class="carousel-control-prev" type="button" data-bs-target="#autoCarousel" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon bg-dark rounded"></span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#autoCarousel" data-bs-slide="next">
-    <span class="carousel-control-next-icon bg-dark rounded"></span>
-  </button>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
 
-<p class="text-bg-success mt-5 text-center text-light text-end text-primary fw-bold border ">You are all welcomed!!</p>
 
-</div>
+    <script>
+        // Error handling for image loading
+        function handleImageError(img, altText) {
+            console.error('Failed to load image:', img.src);
 
+            // Show error message to user
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = `⚠️ Unable to load image: ${altText}. Using placeholder instead.`;
+            errorDiv.style.display = 'block';
 
+            // Replace failed image with placeholder
+            const placeholder = document.createElement('div');
+            placeholder.className = 'image-placeholder';
+            placeholder.innerHTML = `<div><i class="bi bi-image"></i><br>${altText}<br><small>Image unavailable</small></div>`;
+
+            img.parentNode.replaceChild(placeholder, img);
+
+            // Hide error message after 5 seconds
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Initialize carousel with error handling
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                const carouselElement = document.getElementById('carouselExample');
+
+                if (!carouselElement) {
+                    throw new Error('Carousel element not found');
+                }
+
+                const carousel = new bootstrap.Carousel(carouselElement, {
+                    interval: 3000,  // Auto-slide every 3 seconds
+                    wrap: true,      // Loop continuously
+                    keyboard: true,  // Keyboard controls
+                    pause: 'hover'   // Pause on mouse hover
+                });
+
+                // Add event listeners for carousel events
+                carouselElement.addEventListener('slide.bs.carousel', function (e) {
+                    console.log('Sliding to slide:', e.to);
+                });
+
+                carouselElement.addEventListener('slid.bs.carousel', function (e) {
+                    console.log('Slid to slide:', e.to);
+                });
+
+            } catch (error) {
+                console.error('Carousel initialization error:', error);
+                const errorDiv = document.getElementById('errorMessage');
+                errorDiv.textContent = `⚠️ Carousel failed to initialize: ${error.message}`;
+                errorDiv.style.display = 'block';
+            }
+        });
+
+        // Handle keyboard navigation errors
+        document.addEventListener('keydown', function(e) {
+            try {
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    const carousel = bootstrap.Carousel.getInstance(document.getElementById('carouselExample'));
+                    if (carousel) {
+                        e.key === 'ArrowLeft' ? carousel.prev() : carousel.next();
+                    }
+                }
+            } catch (error) {
+                console.error('Keyboard navigation error:', error);
+            }
+        });
+
+        // Monitor for network errors
+        window.addEventListener('offline', function() {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = '⚠️ You are offline. Images may not load properly.';
+            errorDiv.style.display = 'block';
+        });
+
+        window.addEventListener('online', function() {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.style.display = 'none';
+        });
+    </script>
 </body>
 </html>
